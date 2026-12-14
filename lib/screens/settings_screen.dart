@@ -13,8 +13,8 @@ const _kPrivacyPolicyUrl = String.fromEnvironment(
   'PRIVACY_POLICY_URL',
   defaultValue: 'https://cgpa-foriqrauni-privacy.netlify.app',
 );
-const _kPlayStoreUrl = String.fromEnvironment('PLAY_STORE_URL');
-const _kPlayDeveloperId = String.fromEnvironment('PLAY_DEVELOPER_ID');
+const _kPlayStoreUrl =
+    'https://play.google.com/store/apps/details?id=com.usmansubhani.iu_gpacalculator';
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
@@ -111,7 +111,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
               icon: Icons.brightness_6_rounded,
               iconColor: AppColors.primary,
               title: 'Theme',
-              subtitle: 'Follows your device setting by default',
+              subtitle: 'Starts in Light mode; you can change it anytime',
               trailing: DropdownButton<ThemeMode>(
                 value: state.themeMode,
                 isDense: true,
@@ -160,35 +160,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       ? 'Check out ${AppInfo.appName} for GPA & CGPA calculations.'
                       : 'Check out ${AppInfo.appName} for GPA & CGPA calculations: $_kPlayStoreUrl',
                 ),
-              ),
-            ),
-            SettingsCardTile(
-              icon: Icons.person_rounded,
-              iconColor: Colors.deepPurple,
-              title: 'About Developer',
-              subtitle: AppInfo.developerName,
-              onTap: () => showAboutDialog(
-                context: context,
-                applicationName: AppInfo.appName,
-                applicationVersion: _version,
-                children: [
-                  Text(
-                    'An independent student calculator that supports grading scales published by '
-                    '${AppInfo.universityName}. It is not affiliated with or endorsed by the university.',
-                  ),
-                  TextButton.icon(
-                    onPressed: () {
-                      Navigator.of(context).pop();
-                      _launch(
-                        _kPlayDeveloperId.isEmpty
-                            ? ''
-                            : 'https://play.google.com/store/apps/dev?id=$_kPlayDeveloperId',
-                      );
-                    },
-                    icon: const Icon(Icons.open_in_new_rounded),
-                    label: const Text('Play Store developer page'),
-                  ),
-                ],
               ),
             ),
             SettingsCardTile(

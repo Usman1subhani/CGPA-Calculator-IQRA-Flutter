@@ -6,7 +6,7 @@ import 'storage/local_storage.dart';
 class AppState extends ChangeNotifier {
   List<HistoryEntry> _history = [];
   bool _loading = true;
-  ThemeMode _themeMode = ThemeMode.system;
+  ThemeMode _themeMode = ThemeMode.light;
   GradingScale _gradingScale = GradingScale.spring2025;
   bool _settingsLoaded = false;
   bool _gradingScaleChangedBeforeLoad = false;
@@ -33,7 +33,7 @@ class AppState extends ChangeNotifier {
     final savedScale = await LocalStorage.instance.getGradingScale();
     _themeMode = ThemeMode.values.firstWhere(
       (mode) => mode.name == savedTheme,
-      orElse: () => ThemeMode.system,
+      orElse: () => ThemeMode.light,
     );
     if (!_gradingScaleChangedBeforeLoad) {
       _gradingScale = GradingScale.values.firstWhere(
@@ -95,7 +95,7 @@ class AppState extends ChangeNotifier {
 
   Future<void> resetAll() async {
     await LocalStorage.instance.resetAll();
-    _themeMode = ThemeMode.system;
+    _themeMode = ThemeMode.light;
     _gradingScale = GradingScale.spring2025;
     _settingsLoaded = true;
     await reloadHistory();
